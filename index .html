@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FloraDesk - Gestion intelligente de votre pépinière">
+    <title>FloraDesk | Pépinière Digitale</title>
+
+    <link href="./src/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-green-100 text-slate-800">
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+
+        <!-- SIDEBAR -->
+        <aside class="bg-emerald-700 text-white w-full md:w-64
+                      md:min-h-screen p-5 flex flex-col">
+
+            <div class="text-center mb-10">
+                <div class="text-5xl mb-2">🌱</div>
+                <h1 class="text-2xl font-bold">FloraDesk</h1>
+                <p class="text-emerald-200 text-sm">
+                    Pépinière Digitale
+                </p>
+            </div>
+
+            
+                </ul>
+            </nav>
+
+            <div class="mt-auto pt-10 text-center hidden md:block">
+                <div class="text-4xl">🌳</div>
+                <p class="text-sm text-emerald-200 mt-2">
+                    Cultivons un avenir plus vert 🌱
+                </p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 p-4 md:p-8 overflow-hidden">
+
+            <!-- TOP BAR -->
+            <header class="flex flex-col lg:flex-row gap-4
+                           justify-between mb-8">
+
+                <div class="flex-1">
+                    <label for="search" class="sr-only">
+                        Rechercher une plante
+                    </label>
+
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="🔍 Rechercher une plante..."
+                        class="w-full p-3 rounded-xl border border-slate-200
+                               bg-white focus:outline-none
+                               focus:ring-2 focus:ring-emerald-500"
+                    >
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+
+                    <select id="category-filter"
+                        class="p-3 rounded-xl border border-slate-200 bg-white">
+                        <option value="all">Toutes catégories</option>
+                        <option value="interieur">Plante d'intérieur</option>
+                        <option value="aromatique">Aromatique</option>
+                        <option value="fruitier">Arbre fruitier</option>
+                        <option value="succulente">Succulente</option>
+                    </select>
+
+                    <select id="sort-filter"
+                        class="p-3 rounded-xl border border-slate-200 bg-white">
+                        <option value="name-asc">Nom (A-Z)</option>
+                        <option value="name-desc">Nom (Z-A)</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="quantity-asc">Stock croissant</option>
+                        <option value="quantity-desc">Stock décroissant</option>
+                    </select>
+
+                    <button id="open-add-modal"
+                        class="bg-emerald-600 text-white px-5 py-3
+                               rounded-xl hover:bg-emerald-700
+                               transition font-semibold">
+                        + Ajouter une plante
+                    </button>
+
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="mb-8">
+
+                <!-- WELCOME BANNER -->
+                <div class="from-emerald-100
+                            to-green-50 rounded-2xl p-8 mb-6">
+
+                    <h2 class="text-3xl font-bold text-emerald-950">
+                        Bienvenue sur FloraDesk ! 🌿
+                    </h2>
+
+                    <p class="text-slate-600 mt-2">
+                        Gérez votre inventaire et consultez la météo
+                        de votre ferme.
+                    </p>
+
+                </div>
+
+
+                <!-- KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2
+                            xl:grid-cols-3 gap-5">
+
+                    <!-- TOTAL REFERENCES -->
+                    <article class="bg-white p-6 rounded-2xl shadow-sm
+                                    border border-emerald-100">
+
+                        <div class="text-3xl mb-3">🌱</div>
+
+                        <p class="text-slate-500">
+                            Références totales
+                        </p>
+
+                        <p id="total-references"
+                           class="text-3xl font-bold text-emerald-700 mt-2">
+                            0
+                        </p>
+
+                    </article>
+
+
+                    <!-- TOTAL QUANTITY -->
+                    <article class="bg-white p-6 rounded-2xl shadow-sm
+                                    border border-blue-100">
+
+                        <div class="text-3xl mb-3">📦</div>
+
+                        <p class="text-slate-500">
+                            Unités en stock
+                        </p>
+
+                        <p id="total-quantity"
+                           class="text-3xl font-bold text-blue-600 mt-2">
+                            0
+                        </p>
+
+                    </article>
+
+
+                    <!-- TOTAL VALUE -->
+                    <article class="bg-white p-6 rounded-2xl shadow-sm
+                                    border border-orange-100">
+
+                        <div class="text-3xl mb-3">💰</div>
+
+                        <p class="text-slate-500">
+                            Valeur totale
+                        </p>
+
+                        <p id="total-value"
+                           class="text-3xl font-bold text-orange-500 mt-2">
+                            0 DH
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER -->
+            <section id="weather" class="mb-8">
+
+                <div class="bg-white rounded-2xl shadow-sm p-6
+                            border border-slate-100">
+
+                    <div class="flex flex-wrap justify-between
+                                items-center gap-4 mb-6">
+
+                        <div>
+                            <h2 class="text-xl font-bold">
+                                ☀️ Météo de la pépinière
+                            </h2>
+
+                            <p class="text-slate-500 text-sm">
+                                Consultez les conditions climatiques.
+                            </p>
+                        </div>
+
+                        <form id="weather-form" class="flex gap-2">
+
+                            <input
+                                type="text"
+                                id="city-input"
+                                placeholder="Ex: Safi"
+                                value="Safi"
+                                class="border rounded-lg p-2 w-32"
+                                required
+                            >
+
+                            <button type="submit"
+                                class="bg-emerald-600 text-white
+                                       px-4 py-2 rounded-lg">
+                                Rechercher
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <p id="weather-loading"
+                       class="hidden text-blue-600 mb-3">
+                        Chargement de la météo...
+                    </p>
+
+                    <p id="weather-error"
+                       class="hidden text-red-600 mb-3"
+                       role="alert">
+                    </p>
+
+                    <div id="weather-result"
+                         class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                        <div class="bg-blue-50 p-5 rounded-xl">
+                            <p class="text-slate-500">Température</p>
+                            <p id="temperature"
+                               class="text-3xl font-bold text-blue-700">
+                                -- °C
+                            </p>
+                        </div>
+
+                        <div class="bg-blue-50 p-5 rounded-xl">
+                            <p class="text-slate-500">Vitesse du vent</p>
+                            <p id="wind-speed"
+                               class="text-3xl font-bold text-blue-700">
+                                -- km/h
+                            </p>
+                        </div>
+
+                        <div class="bg-blue-50 p-5 rounded-xl">
+                            <p class="text-slate-500">Précipitations</p>
+                            <p id="precipitation"
+                               class="text-3xl font-bold text-blue-700">
+                                -- mm
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="weather-advice"
+                         class="mt-5 p-4 bg-emerald-50
+                                text-emerald-800 rounded-xl">
+                        🌿 Conseil d'entretien : en attente des données météo.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INVENTORY -->
+            <section id="inventory">
+
+                <div class="flex flex-wrap justify-between
+                            items-center gap-3 mb-5">
+
+                    <div>
+                        <h2 class="text-2xl font-bold">
+                            🌿 Inventaire des plantes
+                        </h2>
+
+                        <p class="text-slate-500 text-sm mt-1">
+                            Gérez toutes vos plantes.
+                        </p>
+                    </div>
+
+                    <span id="inventory-count"
+                        class="bg-emerald-100 text-emerald-800
+                               px-4 py-2 rounded-full font-semibold">
+                        0 plantes
+                    </span>
+
+                </div>
+
+
+                <!-- CRITICAL STOCK ALERT -->
+                <div id="stock-alert"
+                     class="hidden bg-red-50 border border-red-200
+                            text-red-700 p-4 rounded-xl mb-5">
+
+                    ⚠️ Attention : certaines plantes ont un stock critique !
+
+                </div>
+
+
+                <!-- PLANTS GRID -->
+                <div id="plants-grid"
+                     class="grid grid-cols-1 sm:grid-cols-2
+                            lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+                    <!-- JavaScript will display plant cards here -->
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+                
+<div id="plants-grid"
+     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+    <!-- CARD 1 : BASILIC -->
+    <article data-id="1" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <div class="relative">
+            <img src="https://images.unsplash.com/photo-1618164436241-4473940d1f5b?w=500"
+                 alt="Plante de basilic"
+                 class="w-full h-44 object-cover">
+
+            <span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                Stock critique
+            </span>
+        </div>
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Basilic</h3>
+            <p class="text-slate-500 text-sm">Ocimum basilicum</p>
+
+            <span class="inline-block mt-2 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+                Aromatique
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 3 unités</span>
+                <span class="font-bold text-emerald-700">25 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700">
+                    ✏️ Modifier
+                </button>
+
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg hover:bg-red-600">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- CARD 2 : GERANIUM -->
+    <article data-id="2" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=500"
+             alt="Plante verte"
+             class="w-full h-44 object-cover">
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Géranium</h3>
+            <p class="text-slate-500 text-sm">Pelargonium</p>
+
+            <span class="inline-block mt-2 bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs">
+                Plante d'intérieur
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 12 unités</span>
+                <span class="font-bold text-emerald-700">80 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- CARD 3 : ORANGER -->
+    <article data-id="3" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=500"
+             alt="Oranges sur un arbre"
+             class="w-full h-44 object-cover">
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Oranger</h3>
+            <p class="text-slate-500 text-sm">Citrus sinensis</p>
+
+            <span class="inline-block mt-2 bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs">
+                Arbre fruitier
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 20 unités</span>
+                <span class="font-bold text-emerald-700">150 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- CARD 4 : ALOE VERA -->
+    <article data-id="4" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500"
+             alt="Aloe Vera"
+             class="w-full h-44 object-cover">
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Aloe Vera</h3>
+            <p class="text-slate-500 text-sm">Aloe barbadensis</p>
+
+            <span class="inline-block mt-2 bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs">
+                Succulente
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 6 unités</span>
+                <span class="font-bold text-emerald-700">60 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- CARD 5 : LAVANDE -->
+    <article data-id="5" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <img src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=500"
+             alt="Lavande"
+             class="w-full h-44 object-cover">
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Lavande</h3>
+            <p class="text-slate-500 text-sm">Lavandula angustifolia</p>
+
+            <span class="inline-block mt-2 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+                Aromatique
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 15 unités</span>
+                <span class="font-bold text-emerald-700">45 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- CARD 6 : CACTUS -->
+    <article data-id="6" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=500"
+             alt="Cactus"
+             class="w-full h-44 object-cover">
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Cactus</h3>
+            <p class="text-slate-500 text-sm">Cactaceae</p>
+
+            <span class="inline-block mt-2 bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs">
+                Succulente
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 25 unités</span>
+                <span class="font-bold text-emerald-700">35 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- CARD 7 : MENTHE -->
+    <article data-id="7" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <img src="https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?w=500"
+             alt="Menthe"
+             class="w-full h-44 object-cover">
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Menthe</h3>
+            <p class="text-slate-500 text-sm">Mentha spicata</p>
+
+            <span class="inline-block mt-2 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+                Aromatique
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 18 unités</span>
+                <span class="font-bold text-emerald-700">20 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- CARD 8 : FIGUIER -->
+    <article data-id="8" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition">
+
+        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=500"
+             alt="Arbre fruitier"
+             class="w-full h-44 object-cover">
+
+        <div class="p-4">
+            <h3 class="font-bold text-lg">Figuier</h3>
+            <p class="text-slate-500 text-sm">Ficus carica</p>
+
+            <span class="inline-block mt-2 bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs">
+                Arbre fruitier
+            </span>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <span>📦 10 unités</span>
+                <span class="font-bold text-emerald-700">120 DH</span>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="button" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="flex-1 bg-red-500 text-white py-2 rounded-lg">
+                    🗑 Supprimer
+                </button>
+            </div>
+        </div>
+    </article>
+
+</div>
+
+
+            </section>
+
+
+            <!-- ABOUT -->
+            <section id="about" class="mt-12 text-center">
+
+                <p class="text-slate-500 text-sm">
+                    FloraDesk © 2026 — Cultivons le futur 🌱
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT PLANT MODAL -->
+    <dialog id="plant-modal"
+        class="w-[95%] max-w-xl rounded-2xl p-6
+               shadow-2xl backdrop:bg-black/50">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h2 id="modal-title" class="text-2xl font-bold">
+                🌿 Ajouter une plante
+            </h2>
+
+            <button type="button" id="close-modal"
+                aria-label="Fermer"
+                class="text-2xl text-slate-500 hover:text-red-500">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="plant-form" class="space-y-4">
+
+            <input type="hidden" id="plant-id">
+
+
+            <!-- NAME -->
+            <div>
+                <label for="plant-name"
+                    class="block font-medium mb-2">
+                    Nom commun *
+                </label>
+
+                <input type="text"
+                    id="plant-name"
+                    name="name"
+                    placeholder="Ex: Lavande"
+                    required
+                    class="w-full border rounded-xl p-3
+                           focus:ring-2 focus:ring-emerald-500
+                           outline-none">
+            </div>
+
+
+            <!-- SCIENTIFIC NAME -->
+            <div>
+                <label for="scientific-name"
+                    class="block font-medium mb-2">
+                    Nom scientifique *
+                </label>
+
+                <input type="text"
+                    id="scientific-name"
+                    name="scientificName"
+                    placeholder="Ex: Lavandula"
+                    required
+                    class="w-full border rounded-xl p-3
+                           focus:ring-2 focus:ring-emerald-500
+                           outline-none">
+            </div>
+
+
+            <!-- CATEGORY -->
+            <div>
+                <label for="plant-category"
+                    class="block font-medium mb-2">
+                    Catégorie *
+                </label>
+
+                <select id="plant-category"
+                    name="category"
+                    required
+                    class="w-full border rounded-xl p-3 bg-white">
+
+                    <option value="">Choisir une catégorie</option>
+                    <option value="interieur">Plante d'intérieur</option>
+                    <option value="aromatique">Aromatique</option>
+                    <option value="fruitier">Arbre fruitier</option>
+                    <option value="succulente">Succulente</option>
+
+                </select>
+            </div>
+
+
+            <!-- EXPOSITION -->
+            <div>
+                <label for="plant-exposure"
+                    class="block font-medium mb-2">
+                    Exposition *
+                </label>
+
+                <select id="plant-exposure"
+                    name="exposure"
+                    required
+                    class="w-full border rounded-xl p-3 bg-white">
+
+                    <option value="">Choisir une exposition</option>
+                    <option value="soleil">Soleil</option>
+                    <option value="mi-ombre">Mi-ombre</option>
+                    <option value="ombre">Ombre</option>
+
+                </select>
+            </div>
+
+
+            <!-- QUANTITY -->
+            <div>
+                <label for="plant-quantity"
+                    class="block font-medium mb-2">
+                    Quantité *
+                </label>
+
+                <input type="number"
+                    id="plant-quantity"
+                    name="quantity"
+                    min="0"
+                    required
+                    placeholder="Ex: 20"
+                    class="w-full border rounded-xl p-3
+                           focus:ring-2 focus:ring-emerald-500
+                           outline-none">
+            </div>
+
+
+            <!-- PRICE -->
+            <div>
+                <label for="plant-price"
+                    class="block font-medium mb-2">
+                    Prix unitaire (DH) *
+                </label>
+
+                <input type="number"
+                    id="plant-price"
+                    name="price"
+                    min="0"
+                    step="0.01"
+                    required
+                    placeholder="Ex: 45"
+                    class="w-full border rounded-xl p-3
+                           focus:ring-2 focus:ring-emerald-500
+                           outline-none">
+            </div>
+
+
+            <!-- IMAGE -->
+            <div>
+                <label for="plant-image"
+                    class="block font-medium mb-2">
+                    Image (URL optionnelle)
+                </label>
+
+                <input type="url"
+                    id="plant-image"
+                    name="image"
+                    placeholder="https://..."
+                    class="w-full border rounded-xl p-3
+                           focus:ring-2 focus:ring-emerald-500
+                           outline-none">
+            </div>
+
+
+            <!-- FORM ACTIONS -->
+            <div class="flex justify-end gap-3 pt-4">
+
+                <button type="button"
+                    id="cancel-modal"
+                    class="bg-slate-200 px-5 py-3 rounded-xl
+                           hover:bg-slate-300">
+                    Annuler
+                </button>
+
+                <button type="submit"
+                    id="submit-plant"
+                    class="bg-emerald-600 text-white px-5 py-3
+                           rounded-xl hover:bg-emerald-700">
+                    Ajouter
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/data.js"></script>
+    <script type="module" src="./src/ui.js"></script>
+
+
+</body>
+</html>
