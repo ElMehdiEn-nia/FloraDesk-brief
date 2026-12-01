@@ -2,5 +2,25 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
+  },
+  "name": "floradesk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+"api": "json-server --watch plants.json --port 3000"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElMehdiEn-nia/FloraDesk-brief.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ElMehdiEn-nia/FloraDesk-brief/issues"
+  },
+  "homepage": "https://github.com/ElMehdiEn-nia/FloraDesk-brief#readme",
+  "devDependencies": {
+    "json-server": "^0.17.4"
   }
 }
