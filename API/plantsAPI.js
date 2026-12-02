@@ -6,14 +6,32 @@ export const getData = async () => {
         if (!response.ok) {
             throw new Error("Error fetch data");
 
-        }
+        };
 
-        const plantes = response.json();
-        return plantes
-        console.log(await plantes);
+        const plantes = await response.json();
+        return plantes;
+        
     } catch (error) {
         console.log(error)
     }
 
+};
+
+
+export const resultat = async () => {
+    try {
+        const nouvellePlante = await fetch("http://localhost:3000/plants", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(nouvellePlante)
+
+        });
+        if (!nouvellePlante.ok) {
+            throw new Error("Error fetch data");
+        }
+    }
+    catch(error){
+        console.log(error)
+    }
 }
 
