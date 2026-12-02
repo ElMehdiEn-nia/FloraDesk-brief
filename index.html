@@ -26,28 +26,19 @@
         <main class="flex-1 p-4 md:p-8 overflow-hidden">
 
             <!-- TOP BAR -->
-            <header class="flex flex-col lg:flex-row gap-4
-                           justify-between mb-8">
+            <header class="flex flex-col lg:flex-row gap-4 justify-between mb-8">
 
                 <div class="flex-1">
                     <label for="search" class="sr-only">
                         Rechercher une plante
                     </label>
 
-                    <input
-                        type="search"
-                        id="search"
-                        placeholder="🔍 Rechercher une plante..."
-                        class="w-full p-3 rounded-xl border border-slate-200
-                               bg-white focus:outline-none
-                               focus:ring-2 focus:ring-emerald-500"
-                    >
+                    <input type="search" id="search" placeholder=" Rechercher une plante..."class="w-full p-5 rounded-xl border border-slate-200bg-white focus:outline-nonefocus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div class="flex flex-wrap gap-3">
 
-                    <select id="category-filter"
-                        class="p-3 rounded-xl border border-slate-200 bg-white">
+                    <select id="category-filter" class="p-5 rounded-xl border border-slate-200 bg-white">
                         <option value="all">Toutes catégories</option>
                         <option value="interieur">Plante d'intérieur</option>
                         <option value="aromatique">Aromatique</option>
@@ -55,8 +46,7 @@
                         <option value="succulente">Succulente</option>
                     </select>
 
-                    <select id="sort-filter"
-                        class="p-3 rounded-xl border border-slate-200 bg-white">
+                    <select id="sort-filter" class="p-5 rounded-xl border border-slate-200 bg-white">
                         <option value="name-asc">Nom (A-Z)</option>
                         <option value="name-desc">Nom (Z-A)</option>
                         <option value="price-asc">Prix croissant</option>
@@ -65,13 +55,16 @@
                         <option value="quantity-desc">Stock décroissant</option>
                     </select>
 
-                    <button id="open-add-modal"
-                        class="bg-emerald-600 text-white px-5 py-3
+                    
+                </div>
+                <div>
+                    
+                    <a href="#create" id="open-add-modal"
+                        class="flex bg-emerald-600 text-white p-5 
                                rounded-xl hover:bg-emerald-700
                                transition font-semibold">
-                        + Ajouter une plante
-                    </button>
-
+                        + Ajouter une plante</a>
+                    
                 </div>
             </header>
 
@@ -417,17 +410,7 @@
                 
 <div id="plants-grid"
      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-</div>
-
-
-            <!-- ABOUT -->
-            <section id="about" class="mt-12 text-center">
-
-                <p class="text-slate-500 text-sm">
-                    FloraDesk © 2026 — Cultivons le futur 
-                </p>
-
-            </section>
+</div>      
 
         </main>
 
@@ -616,6 +599,166 @@
         </form>
 
     </dialog>
+
+
+     
+<section id="create" class="flex flex-col gap-6 rounded-2xl bg-white p-8 shadow-sm border border-slate-100">
+
+    <!-- Header -->
+    <div class="flex flex-col gap-2">
+        <span class="text-sm font-semibold text-emerald-600 uppercase tracking-wider">
+            Gestion des plantes
+        </span>
+        <h2 class="font-display text-3xl font-extrabold text-slate-800">
+            Ajouter une plante
+        </h2>
+        <p class="text-sm text-slate-500">
+            Remplissez les informations pour ajouter une nouvelle plante à votre collection.
+        </p>
+    </div>
+
+    <!-- Form -->
+    <form id="plant-form"
+        class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+        <!-- Name -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            Nom de la plante
+            <input
+                name="name"
+                type="text"
+                placeholder="Ex: Menthe Verte"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+        </label>
+
+        <!-- Scientific Name -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            Nom scientifique
+            <input
+                name="scientificName"
+                type="text"
+                placeholder="Ex: Mentha spicata"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+        </label>
+
+        <!-- Category -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            Catégorie
+            <select
+                name="category"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+                <option value="">Choisir une catégorie</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+            </select>
+        </label>
+
+        <!-- Exposition -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            Exposition
+            <select
+                name="exposition"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+                <option value="">Choisir l'exposition</option>
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Ombre">Ombre</option>
+            </select>
+        </label>
+
+        <!-- Watering -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            Arrosage
+            <select
+                name="watering"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+                <option value="">Choisir la fréquence</option>
+                <option value="Faible">Faible</option>
+                <option value="Modéré">Modéré</option>
+                <option value="Fréquent">Fréquent</option>
+            </select>
+        </label>
+
+        <!-- Quantity -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            Quantité
+            <input
+                name="quantity"
+                type="number"
+                min="0"
+                placeholder="Ex: 46"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+        </label>
+
+        <!-- Price -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+            Prix (DH)
+            <input
+                name="price"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Ex: 15"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+        </label>
+
+        <!-- Image -->
+        <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700 md:col-span-2 lg:col-span-2">
+            URL de l'image
+            <input
+                name="image"
+                type="url"
+                placeholder="https://example.com/image.png"
+                required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            >
+        </label>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap items-center justify-end gap-3 md:col-span-2 lg:col-span-3 pt-4 border-t border-slate-100">
+
+            <button
+                type="reset"
+                class="rounded-xl border border-slate-200 p-3 font-semibold text-slate-600 transition hover:bg-slate-50"
+            >
+                Annuler
+            </button>
+
+            <button
+                type="submit"
+                class="rounded-xl bg-emerald-600 p-3 font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95"
+            >
+                + Ajouter la plante
+            </button>
+
+        </div>
+
+    </form>
+</section>
+
+      <section id="about" class="mt-12 text-center">
+
+                <p class="text-slate-500 text-sm">
+                    FloraDesk © 2026 — Cultivons le future 
+                </p>
+
+            </section>
 
 
     <!-- JAVASCRIPT -->
