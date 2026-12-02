@@ -56,4 +56,4 @@ modifier.addEventListener("click", () => {
     price.value = plante.price;
     image.value = plante.image;
 
-});
+}); 
