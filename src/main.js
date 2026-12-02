@@ -1,11 +1,24 @@
 import { DisplayPlant } from './ui.js';
-import { getData, } from '../API/plantsAPI.js';
+import { ajouterPlante, getData, } from '../API/plantsAPI.js';
 const plants = await getData()
 DisplayPlant(plants)
-
 const form = document.querySelector("#plant-form");
-form.addEventListener = ("submit", (e) => {
-    let nouvellePlante = {
+
+const name = document.querySelector('[name="name"]');
+const scientificName = document.querySelector('[name="scientificName"]');
+const category = document.querySelector('[name="category"]');
+const exposition = document.querySelector('[name="exposition"]');
+const watering = document.querySelector('[name="watering"]');
+const quantity = document.querySelector('[name="quantity"]');
+const price = document.querySelector('[name="price"]');
+const image = document.querySelector('[name="image"]');
+
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    let nouvelle = {
         id: `plt-${Date.now()}`,
         name: name.value,
         scientificName: scientificName.value,
@@ -15,15 +28,32 @@ form.addEventListener = ("submit", (e) => {
         quantity: Number(quantity.value),
         price: Number(price.value),
         image: image.value
+    };
+
+    const resultat = await ajouterPlante(nouvelle);
+
+    if (resultat) {
+        console.log("Plante ajoutée :", resultat);
+        form.reset();
     }
-    e.preventDefault()
-})
-console.log(Date.now())
 
+});
+const modifier = document.querySelector("#modifier");
 
+modifier.addEventListener("click", () => {
 
+    const plante = plants.find(p => p.id === idPlante);
 
+    if (!plante) return;
 
+    name.value = plante.name;
+    id.value = plante.id;
+    scientificName.value = plante.scientificName;
+    category.value = plante.category;
+    exposition.value = plante.exposition;
+    watering.value = plante.watering;
+    quantity.value = plante.quantity;
+    price.value = plante.price;
+    image.value = plante.image;
 
-
-
+});
