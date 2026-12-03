@@ -15,8 +15,8 @@ const plantsGrid = document.querySelector("#plants-grid");
 const modal = document.querySelector("#plant-modal");
 const form = document.querySelector("#plant-form");
 
-const modalTitle = document.querySelector("#modal-title");
-const submitBtn = document.querySelector("#submit-btn");
+const modalTitle = form.querySelector("#modal-title");
+const submitBtn = form.querySelector("#submit-btn");
 
 const idInput = form.querySelector('[name="id"]');
 const name = form.querySelector('[name="name"]');
@@ -83,7 +83,8 @@ form.addEventListener("submit", async (e) => {
 
             plante.id = idInput.value;
 
-            await modifierPlante(plante.id, plante);
+            // Attention à l'ordre des paramètres
+            await modifierPlante(plante, plante.id);
 
             console.log("Plante modifiée !");
 
@@ -92,15 +93,21 @@ form.addEventListener("submit", async (e) => {
         form.reset();
         modal.close();
 
+        // Actualiser les plantes
         await afficherPlantes();
+
+        // Retour au mode ajout
+        mode = "add";
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Erreur :", error);
 
     }
 
 });
+
+
 console.log("idInput:", idInput);
 console.log("name:", name);
 console.log("scientificName:", scientificName);
@@ -114,10 +121,11 @@ console.log("image:", image);
 
 function ouvrirModification(plante) {
 
+    // Changer le mode
     mode = "edit";
 
+    // Remplir les inputs avec les anciennes données
     idInput.value = plante.id;
-
     name.value = plante.name;
     scientificName.value = plante.scientificName;
     category.value = plante.category;
@@ -126,20 +134,15 @@ function ouvrirModification(plante) {
     quantity.value = plante.quantity;
     price.value = plante.price;
     image.value = plante.image;
-    idInput.value = plante.id;
 
-    const modalTitle = document.querySelector("#modal-title");
-    const submitBtn = document.querySelector("#submit-btn");
-
-    console.log("Mode:", mode);
-    console.log("Title:", modalTitle);
-    console.log("Button:", submitBtn);
-
-    modal.showModal();
-
+    // Changer le titre
     modalTitle.textContent = "Modifier une plante";
+
+    // Changer le bouton
     submitBtn.textContent = "Enregistrer les modifications";
 
+    // Ouvrir le modal
+    modal.showModal();
 }
 
 
@@ -204,8 +207,26 @@ export function ouvrirAjout() {
 
     modalTitle.textContent = "Ajouter une plante";
 
-    submitBtn.textContent = "Ajouter";
+    submitBtn.textContent = "+ Ajouter la plante";
 
     modal.showModal();
-
 }
+
+document.querySelector("#open-add-modal")
+    .addEventListener("click", ouvrirAjout);
+
+const closeModal = document.querySelector("#close-modal");
+const cancelModal = document.querySelector("#cancel-modal");
+
+closeModal.addEventListener("click", () => {
+    modal.close();
+});
+
+cancelModal.addEventListener("click", () => {
+    modal.close();
+    form.reset();
+    mode = "add";
+
+    modalTitle.textContent = "Ajouter une plante";
+    submitBtn.textContent = "Ajouter la plante";
+});

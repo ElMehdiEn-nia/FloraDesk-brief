@@ -38,23 +38,26 @@ export const ajouterPlante = async (Plante) => {
     }
 };
 
-export const modifierPlante = async (plantes, id) => {
+export const modifierPlante = async (plante, id) => {
 
     try {
 
-        const modifier = await fetch(`http://localhost:3001/plants/${id}`,
+        const response = await fetch(
+            `http://localhost:3001/plants/${id}`,
             {
                 method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(plantes)
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(plante)
             }
         );
 
-        if (!modifier.ok) {
+        if (!response.ok) {
             throw new Error("Error modifying plant");
         }
 
-        return await modifier.json();
+        return await response.json();
 
     } catch (error) {
 
