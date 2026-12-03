@@ -274,7 +274,7 @@
                      class="grid grid-cols-1 sm:grid-cols-2
                             lg:grid-cols-3 xl:grid-cols-4 gap-5">
 
-                    <!-- JavaScript will display plant cards here -->
+                    
 
                 </div>
 
@@ -301,6 +301,7 @@
 </div>
 
 
+
 <!-- PLANT CARD TEMPLATE -->
 <template id="plant-card-template">
 
@@ -318,72 +319,54 @@
                 class="w-full h-48 object-cover"
             >
 
-            <!-- CRITICAL STOCK -->
-            <span data-stock-badge
-                  class=" absolute top-3 right-3
-                         bg-red-500 text-white text-xs
-                         font-bold px-3 py-1 rounded-full" id="stock">
-
-                Stock critique
-
+            <!-- STOCK -->
+            <span
+                data-stock-badge
+                class="absolute top-3 right-3 bg-red-500
+                       text-white text-xs font-bold
+                       px-3 py-1 rounded-full">
             </span>
 
         </div>
 
-
         <!-- CARD CONTENT -->
         <div class="p-4">
 
-            <!-- NAME -->
-            <h3 data-name id = "name" class="font-bold text-lg">
-            </h3>
+            <h3 data-name class="font-bold text-lg"></h3>
 
-            <!-- SCIENTIFIC NAME -->
             <p data-scientific-name
                class="text-slate-500 text-sm">
             </p>
 
-            <!-- CATEGORY -->
-            <span data-category id="category"
-                  class="inline-block mt-3 bg-green-100
-                         text-green-700 px-3 py-1
-                         rounded-full text-xs">
-
+            <span
+                data-category
+                class="inline-block mt-3 bg-green-100
+                       text-green-700 px-3 py-1
+                       rounded-full text-xs">
             </span>
-
 
             <!-- QUANTITY AND PRICE -->
             <div class="flex justify-between mt-5 text-sm">
 
-                <span>
-                     <span id="quantity" data-quantity></span> 
-                </span>
+                <span data-quantity></span>
 
-                <span id="price"
+                <span data-price
                       class="font-bold text-emerald-700">
                 </span>
 
             </div>
 
-
             <!-- EXPOSURE -->
             <p class="text-slate-500 text-sm mt-3">
-                 Exposition :
+                Exposition :
                 <span data-exposure></span>
             </p>
-
 
             <!-- ACTIONS -->
             <div class="flex gap-2 mt-5">
 
-                <button
-                    type="button"
-                    data-action="edit"
-                    class="flex-1 bg-emerald-600 text-white
-                           py-2 rounded-lg hover:bg-emerald-700">
-
+                <button  type="button" data-action="edit" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700" hre>
                      Modifier
-
                 </button>
 
                 <button
@@ -391,9 +374,7 @@
                     data-action="delete"
                     class="flex-1 bg-red-500 text-white
                            py-2 rounded-lg hover:bg-red-600">
-
                     Supprimer
-
                 </button>
 
             </div>
@@ -403,6 +384,7 @@
     </article>
 
 </template>
+
 
 
 
@@ -436,168 +418,6 @@
 
         </div>
 
-
-        <form id="plant-form" class="space-y-4">
-
-            <input type="hidden" id="plant-id">
-
-
-            <!-- NAME -->
-            <div>
-                <label for="plant-name"
-                    class="block font-medium mb-2">
-                    Nom commun *
-                </label>
-
-                <input type="text"
-                    id="plant-name"
-                    name="name"
-                    placeholder="Ex: Lavande"
-                    required
-                    class="w-full border rounded-xl p-3
-                           focus:ring-2 focus:ring-emerald-500
-                           outline-none">
-            </div>
-
-
-            <!-- SCIENTIFIC NAME -->
-            <div>
-                <label for="scientific-name"
-                    class="block font-medium mb-2">
-                    Nom scientifique *
-                </label>
-
-                <input type="text"
-                    id="scientific-name"
-                    name="scientificName"
-                    placeholder="Ex: Lavandula"
-                    required
-                    class="w-full border rounded-xl p-3
-                           focus:ring-2 focus:ring-emerald-500
-                           outline-none">
-            </div>
-
-
-            <!-- CATEGORY -->
-            <div>
-                <label for="plant-category"
-                    class="block font-medium mb-2">
-                    Catégorie *
-                </label>
-
-                <select id="plant-category"
-                    name="category"
-                    required
-                    class="w-full border rounded-xl p-3 bg-white">
-
-                    <option value="">Choisir une catégorie</option>
-                    <option value="interieur">Plante d'intérieur</option>
-                    <option value="aromatique">Aromatique</option>
-                    <option value="fruitier">Arbre fruitier</option>
-                    <option value="succulente">Succulente</option>
-
-                </select>
-            </div>
-
-
-            <!-- EXPOSITION -->
-            <div>
-                <label for="plant-exposure"
-                    class="block font-medium mb-2">
-                    Exposition *
-                </label>
-
-                <select id="plant-exposure"
-                    name="exposure"
-                    required
-                    class="w-full border rounded-xl p-3 bg-white">
-
-                    <option value="">Choisir une exposition</option>
-                    <option value="soleil">Soleil</option>
-                    <option value="mi-ombre">Mi-ombre</option>
-                    <option value="ombre">Ombre</option>
-
-                </select>
-            </div>
-
-
-            <!-- QUANTITY -->
-            <div>
-                <label for="plant-quantity"
-                    class="block font-medium mb-2">
-                    Quantité *
-                </label>
-
-                <input type="number"
-                    id="plant-quantity"
-                    name="quantity"
-                    min="0"
-                    required
-                    placeholder="Ex: 20"
-                    class="w-full border rounded-xl p-3
-                           focus:ring-2 focus:ring-emerald-500
-                           outline-none">
-            </div>
-
-
-            <!-- PRICE -->
-            <div>
-                <label for="plant-price"
-                    class="block font-medium mb-2">
-                    Prix unitaire (DH) *
-                </label>
-
-                <input type="number"
-                    id="plant-price"
-                    name="price"
-                    min="0"
-                    step="0.01"
-                    required
-                    placeholder="Ex: 45"
-                    class="w-full border rounded-xl p-3
-                           focus:ring-2 focus:ring-emerald-500
-                           outline-none">
-            </div>
-
-
-            <!-- IMAGE -->
-            <div>
-                <label for="plant-image"
-                    class="block font-medium mb-2">
-                    Image (URL optionnelle)
-                </label>
-
-                <input type="url"
-                    id="plant-image"
-                    name="image"
-                    placeholder="https://..."
-                    class="w-full border rounded-xl p-3
-                           focus:ring-2 focus:ring-emerald-500
-                           outline-none">
-            </div>
-
-
-            <!-- FORM ACTIONS -->
-            <div class="flex justify-end gap-3 pt-4">
-
-                <button type="button"
-                    id="cancel-modal"
-                    class="bg-slate-200 px-5 py-3 rounded-xl
-                           hover:bg-slate-300">
-                    Annuler
-                </button>
-
-                <button type="submit"
-                    id="submit-plant"
-                    class="bg-emerald-600 text-white px-5 py-3
-                           rounded-xl hover:bg-emerald-700">
-                    Ajouter
-                </button>
-
-            </div>
-
-        </form>
-
     </dialog>
 
 
@@ -618,8 +438,9 @@
     </div>
 
     <!-- Form -->
-    <form id="plant-form"
-        class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <form id="plant-form"  class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <input type="hidden"  name="id">
+       
 
         <!-- Name -->
         <label class="flex flex-col gap-2 text-sm font-semibold text-slate-700">

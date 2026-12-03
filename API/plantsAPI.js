@@ -1,7 +1,7 @@
 
 export const getData = async () => {
     try {
-        const response = await fetch("http://localhost:3000/plants");
+        const response = await fetch("http://localhost:3001/plants");
 
         if (!response.ok) {
             throw new Error("Error fetch data");
@@ -10,7 +10,7 @@ export const getData = async () => {
 
         const plantes = await response.json();
         return plantes;
-        
+
     } catch (error) {
         console.log(error)
     }
@@ -18,20 +18,62 @@ export const getData = async () => {
 };
 
 
-export const resultat = async () => {
+export const ajouterPlante = async (Plante) => {
     try {
-        const nouvellePlante = await fetch("http://localhost:3000/plants", {
+        const response = await fetch("http://localhost:3001/plants", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(nouvellePlante)
-
+            body: JSON.stringify(Plante)
         });
-        if (!nouvellePlante.ok) {
-            throw new Error("Error fetch data");
+
+        if (!response.ok) {
+            throw new Error("Error adding plant");
         }
+
+        return await response.json();
+
+    } catch (error) {
+        console.log(error);
+        return null;
     }
-    catch(error){
+};
+
+export const modifierPlante = async (plantes, id) => {
+
+    try {
+
+        const modifier = await fetch(`http://localhost:3001/plants/${id}`,
+            {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(plantes)
+            }
+        );
+
+        if (!modifier.ok) {
+            throw new Error("Error modifying plant");
+        }
+
+        return await modifier.json();
+
+    } catch (error) {
+
+        console.error(error);
+        throw error;
+
+    }
+
+};
+
+export const supprimation = async (id) => {
+    try {
+        const supprimer = await fetch(`http://localhost:3001/plants/${id}`, {
+            method: "DELETE",
+        })
+        if (!supprimer.ok) {
+            throw new Error("Error deliting plant")
+        }
+    } catch (error) {
         console.log(error)
     }
 }
-

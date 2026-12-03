@@ -1,25 +1,63 @@
-import { DisplayPlant } from './ui.js';
-import { ajouterPlante, getData, } from '../API/plantsAPI.js';
-const plants = await getData()
-DisplayPlant(plants)
+
+import { DisplayPlant } from "./ui.js";
+
+import {
+    ajouterPlante,
+    getData,
+    supprimation,
+    modifierPlante
+} from "../API/plantsAPI.js";
+
+
+
+const plantsGrid = document.querySelector("#plants-grid");
+
+const modal = document.querySelector("#plant-modal");
 const form = document.querySelector("#plant-form");
 
-const name = document.querySelector('[name="name"]');
-const scientificName = document.querySelector('[name="scientificName"]');
-const category = document.querySelector('[name="category"]');
-const exposition = document.querySelector('[name="exposition"]');
-const watering = document.querySelector('[name="watering"]');
-const quantity = document.querySelector('[name="quantity"]');
-const price = document.querySelector('[name="price"]');
-const image = document.querySelector('[name="image"]');
+const modalTitle = document.querySelector("#modal-title");
+const submitBtn = document.querySelector("#submit-btn");
 
+const idInput = form.querySelector('[name="id"]');
+const name = form.querySelector('[name="name"]');
+const scientificName = form.querySelector('[name="scientificName"]');
+const category = form.querySelector('[name="category"]');
+const exposition = form.querySelector('[name="exposition"]');
+const watering = form.querySelector('[name="watering"]');
+const quantity = form.querySelector('[name="quantity"]');
+const price = form.querySelector('[name="price"]');
+const image = form.querySelector('[name="image"]');
+
+
+
+async function afficherPlantes() {
+
+    try {
+
+        const plants = await getData();
+
+        DisplayPlant(plants);
+
+    } catch (error) {
+
+        console.error("Erreur :", error);
+
+    }
+
+}
+
+await afficherPlantes();
+
+
+
+let mode = "add";
 
 form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
-    let nouvelle = {
-        id: `plt-${Date.now()}`,
+    const plante = {
+
         name: name.value,
         scientificName: scientificName.value,
         category: category.value,
@@ -28,26 +66,59 @@ form.addEventListener("submit", async (e) => {
         quantity: Number(quantity.value),
         price: Number(price.value),
         image: image.value
+
     };
 
-    const resultat = await ajouterPlante(nouvelle);
+    try {
 
-    if (resultat) {
-        console.log("Plante ajoutée :", resultat);
+        if (mode === "add") {
+
+            plante.id = `plt-${Date.now()}`;
+
+            await ajouterPlante(plante);
+
+            console.log("Plante ajoutée !");
+
+        } else {
+
+            plante.id = idInput.value;
+
+            await modifierPlante(plante.id, plante);
+
+            console.log("Plante modifiée !");
+
+        }
+
         form.reset();
+        modal.close();
+
+        await afficherPlantes();
+
+    } catch (error) {
+
+        console.error(error);
+
     }
 
 });
-const modifier = document.querySelector("#modifier");
+console.log("idInput:", idInput);
+console.log("name:", name);
+console.log("scientificName:", scientificName);
+console.log("category:", category);
+console.log("exposition:", exposition);
+console.log("watering:", watering);
+console.log("quantity:", quantity);
+console.log("price:", price);
+console.log("image:", image);
 
-modifier.addEventListener("click", () => {
 
-    const plante = plants.find(p => p.id === idPlante);
+function ouvrirModification(plante) {
 
-    if (!plante) return;
+    mode = "edit";
+
+    idInput.value = plante.id;
 
     name.value = plante.name;
-    id.value = plante.id;
     scientificName.value = plante.scientificName;
     category.value = plante.category;
     exposition.value = plante.exposition;
@@ -55,5 +126,86 @@ modifier.addEventListener("click", () => {
     quantity.value = plante.quantity;
     price.value = plante.price;
     image.value = plante.image;
+    idInput.value = plante.id;
 
-}); 
+    const modalTitle = document.querySelector("#modal-title");
+    const submitBtn = document.querySelector("#submit-btn");
+
+    console.log("Mode:", mode);
+    console.log("Title:", modalTitle);
+    console.log("Button:", submitBtn);
+
+    modal.showModal();
+
+    modalTitle.textContent = "Modifier une plante";
+    submitBtn.textContent = "Enregistrer les modifications";
+
+}
+
+
+
+
+plantsGrid.addEventListener("click", async (e) => {
+
+    const button = e.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+
+
+    try {
+
+        const plants = await getData();
+
+        const plante = plants.find(p => String(p.id) === String(id));
+
+        if (!plante) return;
+
+
+        if (button.dataset.action === "edit") {
+
+            ouvrirModification(plante);
+
+        }
+
+
+        if (button.dataset.action === "delete") {
+
+            if (!confirm("Voulez-vous supprimer cette plante ?")) {
+                return;
+            }
+
+            await supprimation(id);
+
+            console.log("Plante supprimée :", id);
+
+            await afficherPlantes();
+
+        }
+
+    } catch (error) {
+
+        console.error("Erreur :", error);
+
+    }
+
+});
+
+
+
+export function ouvrirAjout() {
+
+    mode = "add";
+
+    form.reset();
+
+    idInput.value = "";
+
+    modalTitle.textContent = "Ajouter une plante";
+
+    submitBtn.textContent = "Ajouter";
+
+    modal.showModal();
+
+}
