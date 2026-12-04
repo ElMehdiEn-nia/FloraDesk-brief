@@ -10,7 +10,8 @@ const plantsGrid = document.querySelector("#plants-grid");
 const modal = document.querySelector("#plant-modal");
 const form = document.querySelector("#plant-form");
 const recherche = document.querySelector("#search");
-const plant = document.querySelector("#plant-card-template")
+const plant = document.querySelector("#plant-card-template");
+const filter = document.querySelector("#category-filter");
 
 
 const modalTitle = form.querySelector("#modal-title");
@@ -219,3 +220,14 @@ recherche.addEventListener("input",() => {
     DisplayPlant(result)
 })
 
+filter.addEventListener("change", () => {
+
+    const category = filter.value.toLowerCase();
+
+    const result = category === "all"
+        ? plants
+        : plants.filter(plant =>
+            plant.category.toLowerCase() === category);
+
+    DisplayPlant(result);
+});
