@@ -1,7 +1,12 @@
 
 import { DisplayPlant } from "./ui.js";
 
-import {ajouterPlante,getData,supprimation,modifierPlante} from "../API/plantsAPI.js";
+import { ajouterPlante, getData, supprimation, modifierPlante } from "../API/plantsAPI.js";
+import { chargerMeteo}from "../API/weatherAPI.js";
+
+
+
+
 
 
 const plantsGrid = document.querySelector("#plants-grid");
@@ -12,7 +17,15 @@ const form = document.querySelector("#plant-form");
 const recherche = document.querySelector("#search");
 const plant = document.querySelector("#plant-card-template");
 const filter = document.querySelector("#category-filter");
+const weatherForm = document.querySelector("#weather-form");
+const cityInput = document.querySelector("#city-input");
 
+const temperature = document.querySelector("#temperature");
+const windSpeed = document.querySelector("#wind-speed");
+const precipitation = document.querySelector("#precipitation");
+
+const weatherLoading = document.querySelector("#weather-loading");
+const weatherError = document.querySelector("#weather-error");
 
 const modalTitle = form.querySelector("#modal-title");
 const submitBtn = form.querySelector("#submit-btn");
@@ -26,6 +39,8 @@ const watering = form.querySelector('[name="watering"]');
 const quantity = form.querySelector('[name="quantity"]');
 const price = form.querySelector('[name="price"]');
 const image = form.querySelector('[name="image"]');
+const inventoryCount = document.querySelector("#inventory-count");
+const stockAlert = document.querySelector("#stock-alert");
 
 
 let plants = [];
@@ -34,8 +49,8 @@ async function afficherPlantes() {
 
     try {
 
-         plants = await getData();
-
+        plants = await getData();
+  
         DisplayPlant(plants);
 
     } catch (error) {
@@ -83,7 +98,7 @@ form.addEventListener("submit", async (e) => {
 
             plante.id = idInput.value;
 
-            
+
             await modifierPlante(plante, plante.id);
 
             console.log("Plante modifiée !");
@@ -93,10 +108,10 @@ form.addEventListener("submit", async (e) => {
         form.reset();
         modal.close();
 
-        
+
         await afficherPlantes();
 
-        
+
         mode = "add";
 
     } catch (error) {
@@ -121,7 +136,7 @@ console.log("image:", image);
 
 function ouvrirModification(plante) {
 
-    
+
     mode = "edit";
 
     idInput.value = plante.id;
@@ -136,7 +151,7 @@ function ouvrirModification(plante) {
 
     modalTitle.textContent = "Modifier une plante";
 
-    
+
     submitBtn.textContent = "Enregistrer les modifications";
 
     modal.showModal();
@@ -212,7 +227,11 @@ export function ouvrirAjout() {
 document.querySelector("#open-add-modal").addEventListener("click", ouvrirAjout);
 
 
-recherche.addEventListener("input",() => {
+
+
+
+
+recherche.addEventListener("input", () => {
     const search = recherche.value.trim().toLowerCase()
 
     const result = plants.filter(plant => plant.name?.toLowerCase().includes(search))
@@ -225,9 +244,51 @@ filter.addEventListener("change", () => {
     const category = filter.value.toLowerCase();
 
     const result = category === "all"
-        ? plants
-        : plants.filter(plant =>
-            plant.category.toLowerCase() === category);
+        ? plants : plants.filter((plant) => plant.category.toLowerCase() === category);
 
     DisplayPlant(result);
 });
+
+weatherForm.addEventListener("submit", async (event) => {
+
+    
+    event.preventDefault();
+
+    
+    weatherLoading.classList.remove("hidden");
+
+   
+    weatherError.classList.add("hidden");
+
+    try {
+
+        
+        const data = await chargerMeteo(cityInput.value);
+
+     
+        temperature.textContent = `${data.temperature} °C`;
+
+     
+        windSpeed.textContent = `${data.vent} km/h`;
+
+        
+        precipitation.textContent = `${data.pluie} mm`;
+
+        console.log(data);
+
+    } catch (error) {
+
+       
+        weatherError.textContent = error.message;
+        weatherError.classList.remove("hidden");
+
+    } finally {
+
+
+        weatherLoading.classList.add("hidden");
+
+    }
+
+});
+
+
